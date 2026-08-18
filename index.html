@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeArena — Code. Compete. Improve.</title>
+<meta name="description" content="Practice real frontend coding challenges, earn XP, build streaks, and track your progress as a developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- =========================== TOAST STACK =========================== -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- =========================== LANDING SCREEN =========================== -->
+<section class="landing" id="landingScreen">
+  <nav class="landing-nav">
+    <div class="brand" id="landingLogo" role="button" tabindex="0" aria-label="CodeArena home">
+      <span class="brand__mark">&lt;/&gt;</span>
+      <span class="brand__name">CodeArena</span>
+    </div>
+    <div class="landing-nav__cta">
+      <button class="btn btn--ghost" id="landingExploreLink">Explore Challenges</button>
+      <button class="btn btn--primary" id="landingStartLink">Start Coding</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="hero__eyebrow">30 CHALLENGES · HTML / CSS / JS</p>
+      <h1>Code. Compete. <span>Improve.</span></h1>
+      <p class="hero__sub">Master frontend development through practical coding challenges, earn XP, build streaks, and prove your skills.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" id="startCodingBtn">Start Coding</button>
+        <button class="btn btn--secondary btn--lg" id="exploreChallengesBtn">Explore Challenges</button>
+      </div>
+      <div class="hero__proof">
+        <div><strong>30</strong>Challenges</div>
+        <div><strong>10</strong>Levels of depth</div>
+        <div><strong>8</strong>Achievements</div>
+      </div>
+    </div>
+
+    <div class="hero__preview" aria-hidden="true">
+      <div class="hero__preview-bar">
+        <span class="hero__preview-dot"></span><span class="hero__preview-dot"></span><span class="hero__preview-dot"></span>
+        <div class="hero__preview-tabs"><span class="active">HTML</span><span>CSS</span><span>JS</span></div>
+      </div>
+      <div class="hero__preview-body">
+        <div class="hero__preview-gutter">1<br>2<br>3<br>4<br>5</div>
+        <div class="hero__preview-code"><span class="c-tag">&lt;button</span> <span class="c-attr">class</span>=<span class="c-str">"cta"</span><span class="c-tag">&gt;</span>
+  Start Challenge
+<span class="c-tag">&lt;/button&gt;</span>
+</div>
+      </div>
+      <div class="hero__preview-footer">
+        <span class="hero__preview-xp">+100 XP · Challenge Passed</span>
+        <span class="tag tag--medium">Medium</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="section__head">
+      <p class="section__eyebrow">Why CodeArena</p>
+      <h2 class="section__title">Built for developers who learn by shipping</h2>
+      <p class="section__desc">Skip the video lectures. Every challenge drops you straight into an editor with a real requirement to build against.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card__icon"><span class="icon" data-icon="run" data-size="20"></span></div>
+        <h3 class="feature-card__title">Real code, real preview</h3>
+        <p class="feature-card__desc">Write actual HTML, CSS and JavaScript and see it render instantly in a live sandboxed preview.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon"><span class="icon" data-icon="xp" data-size="20"></span></div>
+        <h3 class="feature-card__title">XP that means something</h3>
+        <p class="feature-card__desc">Every completed challenge feeds a level curve, a skill breakdown, and a visible streak.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon"><span class="icon" data-icon="target" data-size="20"></span></div>
+        <h3 class="feature-card__title">Feedback, not just pass/fail</h3>
+        <p class="feature-card__desc">Failed checks explain exactly what's missing, without handing you the finished solution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="section__head">
+      <p class="section__eyebrow">Challenge Categories</p>
+      <h2 class="section__title">Three technologies, ten challenges each</h2>
+    </div>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-card__head"><span class="category-card__label">HTML</span><span class="category-card__count">10 challenges</span></div>
+        <div class="category-card__bar"><div class="category-card__bar-fill" style="width:100%"></div></div>
+        <p class="category-card__desc">Semantics, accessibility, forms, and native elements most tutorials skip.</p>
+      </div>
+      <div class="category-card">
+        <div class="category-card__head"><span class="category-card__label">CSS</span><span class="category-card__count">10 challenges</span></div>
+        <div class="category-card__bar"><div class="category-card__bar-fill" style="width:100%"></div></div>
+        <p class="category-card__desc">Flexbox, Grid, custom properties, animation, and modern layout primitives.</p>
+      </div>
+      <div class="category-card">
+        <div class="category-card__head"><span class="category-card__label">JavaScript</span><span class="category-card__count">10 challenges</span></div>
+        <div class="category-card__bar"><div class="category-card__bar-fill" style="width:100%"></div></div>
+        <p class="category-card__desc">DOM events, async patterns, state, and browser APIs you'll actually use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="section__head">
+      <p class="section__eyebrow">How It Works</p>
+      <h2 class="section__title">From challenge to shipped solution</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-card"><p class="step-card__num">01</p><h3 class="step-card__title">Pick a challenge</h3><p class="step-card__desc">Filter by technology, difficulty, or status and choose what to build.</p></div>
+      <div class="step-card"><p class="step-card__num">02</p><h3 class="step-card__title">Write the code</h3><p class="step-card__desc">Use the built-in HTML/CSS/JS editor with live syntax-aware tabs.</p></div>
+      <div class="step-card"><p class="step-card__num">03</p><h3 class="step-card__title">Run and preview</h3><p class="step-card__desc">See your solution rendered instantly in an isolated sandboxed frame.</p></div>
+      <div class="step-card"><p class="step-card__num">04</p><h3 class="step-card__title">Submit for XP</h3><p class="step-card__desc">Pass the requirements to earn XP, extend your streak, and level up.</p></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="section__head">
+      <p class="section__eyebrow">XP &amp; Levels</p>
+      <h2 class="section__title">Progress that compounds</h2>
+    </div>
+    <div class="levels-panel">
+      <div class="levels-panel__list">
+        <div class="levels-row"><span class="levels-row__badge">1</span><div class="levels-row__track"><div class="levels-row__fill" style="width:4%"></div></div><span class="levels-row__xp">0 XP</span></div>
+        <div class="levels-row"><span class="levels-row__badge">2</span><div class="levels-row__track"><div class="levels-row__fill" style="width:14%"></div></div><span class="levels-row__xp">100 XP</span></div>
+        <div class="levels-row"><span class="levels-row__badge">3</span><div class="levels-row__track"><div class="levels-row__fill" style="width:32%"></div></div><span class="levels-row__xp">250 XP</span></div>
+        <div class="levels-row"><span class="levels-row__badge">4</span><div class="levels-row__track"><div class="levels-row__fill" style="width:58%"></div></div><span class="levels-row__xp">450 XP</span></div>
+        <div class="levels-row"><span class="levels-row__badge">5</span><div class="levels-row__track"><div class="levels-row__fill" style="width:90%"></div></div><span class="levels-row__xp">700 XP</span></div>
+      </div>
+      <div class="levels-panel__card">
+        <p class="levels-panel__level">Lv. 8</p>
+        <p class="levels-panel__level-label">2,450 / 3,000 XP · 82% to Level 9</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="section__head">
+      <p class="section__eyebrow">Achievements</p>
+      <h2 class="section__title">Milestones worth chasing</h2>
+    </div>
+    <div class="achievements-preview">
+      <div class="achv-chip"><span class="achv-chip__icon">★</span><span class="achv-chip__name">First Code</span><span class="achv-chip__desc">Complete your first challenge.</span></div>
+      <div class="achv-chip"><span class="achv-chip__icon">🔥</span><span class="achv-chip__name">On Fire</span><span class="achv-chip__desc">Maintain a 7-day streak.</span></div>
+      <div class="achv-chip"><span class="achv-chip__icon">▲</span><span class="achv-chip__name">Level Up</span><span class="achv-chip__desc">Reach Level 5.</span></div>
+      <div class="achv-chip"><span class="achv-chip__icon">♛</span><span class="achv-chip__name">Elite Developer</span><span class="achv-chip__desc">Reach Level 10.</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="final-cta">
+      <h2>Ready to start your streak?</h2>
+      <p>Thirty challenges are waiting. Your first one takes about ten minutes.</p>
+      <button class="btn btn--primary btn--lg" id="finalCtaBtn">Start Coding</button>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <span>CodeArena — practice frontend development.</span>
+    <span>Progress is stored locally in your browser.</span>
+  </footer>
+</section>
+
+<!-- =========================== APP SCREEN =========================== -->
+<div class="app-shell is-hidden" id="appScreen">
+
+  <aside class="sidebar">
+    <div class="brand" id="appLogo" role="button" tabindex="0" aria-label="CodeArena dashboard">
+      <span class="brand__mark">&lt;/&gt;</span>
+      <span class="brand__name">CodeArena</span>
+    </div>
+    <nav class="sidebar-nav" aria-label="Primary">
+      <button class="nav-item" data-nav-target="dashboard"><span class="icon" data-icon="dashboard"></span>Dashboard</button>
+      <button class="nav-item" data-nav-target="challenges"><span class="icon" data-icon="challenges"></span>Challenges</button>
+      <button class="nav-item" data-nav-target="leaderboard"><span class="icon" data-icon="leaderboard"></span>Leaderboard</button>
+      <button class="nav-item" data-nav-target="achievements"><span class="icon" data-icon="achievements"></span>Achievements</button>
+      <button class="nav-item" data-nav-target="profile"><span class="icon" data-icon="profile"></span>Profile</button>
+      <button class="nav-item" data-nav-target="settings"><span class="icon" data-icon="settings"></span>Settings</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <span class="sidebar-user__avatar" id="sidebarAvatar">M</span>
+        <div>
+          <div class="sidebar-user__name" id="sidebarName">Mazen</div>
+          <div class="sidebar-user__level" id="sidebarLevel">Lv. 1</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main" id="appMain">
+    <div class="topbar">
+      <div class="brand"><span class="brand__mark">&lt;/&gt;</span><span class="brand__name">CodeArena</span></div>
+      <span class="sidebar-user__avatar" id="topbarAvatar">M</span>
+    </div>
+
+    <!-- ---------------- DASHBOARD ---------------- -->
+    <section class="view" data-view="dashboard">
+      <div class="page-head">
+        <div>
+          <h1 id="dashboardGreeting">Welcome back, Mazen.</h1>
+          <p class="page-head__sub">Ready for your next challenge?</p>
+        </div>
+        <button class="btn btn--primary" data-nav-target="challenges">Browse Challenges</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-card__label">Level</div><div class="stat-card__value stat-card__value--accent" id="statLevel">1</div></div>
+        <div class="stat-card"><div class="stat-card__label">Total XP</div><div class="stat-card__value" id="statXp">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Challenges Completed</div><div class="stat-card__value" id="statCompleted">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Current Streak</div><div class="stat-card__value" id="statStreak">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Completion Rate</div><div class="stat-card__value" id="statCompletionRate">0%</div></div>
+      </div>
+
+      <div class="level-panel">
+        <span class="level-panel__badge" id="levelBadge">Lv. 1</span>
+        <div class="level-panel__bar-row">
+          <div class="level-panel__label"><span id="levelProgressLabel">0 / 100 XP to Level 2</span></div>
+          <div class="progress-track"><div class="progress-fill" id="levelProgressBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel__head"><h2 class="panel__title">Recent Challenges</h2><button class="panel__link" data-nav-target="challenges">View all</button></div>
+          <div id="recentChallenges"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h2 class="panel__title">Recommended for you</h2></div>
+          <div class="recommend-grid" id="recommendedChallenges" style="grid-template-columns:1fr;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- CHALLENGES LIBRARY ---------------- -->
+    <section class="view" data-view="challenges">
+      <div class="page-head">
+        <div><h1>Challenges</h1><p class="page-head__sub">Search, filter, and sort the full challenge library.</p></div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-field">
+          <span class="icon" data-icon="search"></span>
+          <input type="text" id="challengeSearch" placeholder="Search challenges..." aria-label="Search challenges" />
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by technology">
+          <button class="filter-chip is-active" data-filter-tech="All">All</button>
+          <button class="filter-chip" data-filter-tech="HTML">HTML</button>
+          <button class="filter-chip" data-filter-tech="CSS">CSS</button>
+          <button class="filter-chip" data-filter-tech="JavaScript">JavaScript</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by difficulty">
+          <button class="filter-chip is-active" data-filter-difficulty="All">All</button>
+          <button class="filter-chip" data-filter-difficulty="Easy">Easy</button>
+          <button class="filter-chip" data-filter-difficulty="Medium">Medium</button>
+          <button class="filter-chip" data-filter-difficulty="Hard">Hard</button>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by status">
+          <button class="filter-chip is-active" data-filter-status="All">All</button>
+          <button class="filter-chip" data-filter-status="Completed">Completed</button>
+          <button class="filter-chip" data-filter-status="In Progress">In Progress</button>
+          <button class="filter-chip" data-filter-status="Not Started">Not Started</button>
+        </div>
+        <select class="select-field" id="challengeSort" aria-label="Sort challenges">
+          <option value="newest">Sort: Newest</option>
+          <option value="difficulty">Sort: Difficulty</option>
+          <option value="xp">Sort: XP</option>
+          <option value="completion">Sort: Completion</option>
+        </select>
+      </div>
+
+      <p class="results-meta" id="challengeCount">30 challenges</p>
+      <div class="challenge-grid" id="challengeGrid"></div>
+    </section>
+
+    <!-- ---------------- CHALLENGE DETAIL ---------------- -->
+    <section class="view" data-view="challenge-detail">
+      <button class="btn btn--ghost btn--sm" id="backToChallenges" style="margin-bottom:14px;">← Back to Challenges</button>
+
+      <div class="challenge-detail-head">
+        <div>
+          <h1 id="challengeTitle">Challenge title</h1>
+          <div class="challenge-detail-head__meta">
+            <span class="tag" id="challengeDifficultyTag">Easy</span>
+            <span class="tag tag--xp" id="challengeXpTag">50 XP</span>
+            <span class="tag tag--time" id="challengeTimeTag">10 min</span>
+            <span class="status-pill status--pending" id="challengeStatusBadge">Not started</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="workspace__panel">
+          <div class="workspace__panel-head">Instructions</div>
+          <div class="workspace__panel-body instructions">
+            <p id="challengeDescription"></p>
+            <h3>Requirements</h3>
+            <ul id="challengeRequirements"></ul>
+            <h3>Expected Behavior</h3>
+            <p id="challengeExpected"></p>
+            <h3>Hints</h3>
+            <ul id="challengeHints" class="hints-list"></ul>
+          </div>
+        </div>
+
+        <div class="workspace__panel">
+          <div class="workspace__panel-head">
+            <div class="editor-tabs">
+              <button class="editor-tab is-active" data-editor-tab="html">HTML</button>
+              <button class="editor-tab" data-editor-tab="css">CSS</button>
+              <button class="editor-tab" data-editor-tab="js">JS</button>
+            </div>
+            <div class="editor-actions">
+              <button id="clearBufferBtn" title="Clear this tab" aria-label="Clear this tab"><span class="icon" data-icon="clear"></span></button>
+              <button id="resetStarterBtn" title="Reset to starter code" aria-label="Reset to starter code"><span class="icon" data-icon="reset"></span></button>
+            </div>
+          </div>
+          <div class="code-editor">
+            <div class="code-editor__gutter" id="editorGutter"></div>
+            <textarea id="codeTextarea" spellcheck="false" aria-label="Code editor"></textarea>
+          </div>
+          <div class="workspace__footer">
+            <button class="btn btn--secondary" id="runCodeBtn"><span class="icon" data-icon="run"></span>Run Code</button>
+            <button class="btn btn--primary" id="submitSolutionBtn">Submit Solution</button>
+          </div>
+        </div>
+
+        <div class="workspace__panel">
+          <div class="workspace__panel-head">Live Preview</div>
+          <div class="preview-frame-wrap">
+            <iframe id="previewFrame" title="Live preview" sandbox="allow-scripts"></iframe>
+          </div>
+          <div class="challenge-result is-hidden" id="challengeResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- LEADERBOARD ---------------- -->
+    <section class="view" data-view="leaderboard">
+      <div class="page-head"><div><h1>Leaderboard</h1><p class="page-head__sub">See how your progress compares.</p></div></div>
+
+      <div class="leaderboard-tabs" role="tablist">
+        <button data-leaderboard-tab="weekly">Weekly</button>
+        <button data-leaderboard-tab="monthly">Monthly</button>
+        <button class="is-active" data-leaderboard-tab="allTime">All Time</button>
+      </div>
+      <p class="leaderboard-note">Demo data for illustration — only your row reflects real local progress.</p>
+
+      <div class="table-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr><th>Rank</th><th>Developer</th><th>Level</th><th>XP</th><th>Challenges</th><th>Streak</th></tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------------- ACHIEVEMENTS ---------------- -->
+    <section class="view" data-view="achievements">
+      <div class="page-head">
+        <div><h1>Achievements</h1><p class="page-head__sub">Milestones you unlock as you build.</p></div>
+        <span class="tag tag--xp" id="achievementsSummary">0 / 8 unlocked</span>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </section>
+
+    <!-- ---------------- PROFILE ---------------- -->
+    <section class="view" data-view="profile">
+      <div class="page-head"><div><h1>Profile</h1><p class="page-head__sub">Your developer identity and activity.</p></div></div>
+
+      <div class="profile-head">
+        <span class="profile-avatar" id="profileAvatar">M</span>
+        <div>
+          <h1 id="profileName">Mazen</h1>
+          <p class="profile-username" id="profileUsername">@mazen.dev</p>
+          <p class="profile-bio" id="profileBio"></p>
+        </div>
+      </div>
+
+      <div class="profile-stat-grid">
+        <div class="stat-card"><div class="stat-card__label">Level</div><div class="stat-card__value stat-card__value--accent" id="profileLevel">1</div></div>
+        <div class="stat-card"><div class="stat-card__label">Total XP</div><div class="stat-card__value" id="profileXp">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Completed</div><div class="stat-card__value" id="profileCompleted">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Current Streak</div><div class="stat-card__value" id="profileStreak">0</div></div>
+        <div class="stat-card"><div class="stat-card__label">Longest Streak</div><div class="stat-card__value" id="profileLongestStreak">0</div></div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="panel">
+          <div class="panel__head"><h2 class="panel__title">Skills</h2></div>
+          <div id="profileSkills"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><h2 class="panel__title">Activity</h2></div>
+          <div class="heatmap" id="activityHeatmap"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <span class="heatmap-cell" data-level="0"></span>
+            <span class="heatmap-cell" data-level="1"></span>
+            <span class="heatmap-cell" data-level="2"></span>
+            <span class="heatmap-cell" data-level="3"></span>
+            <span class="heatmap-cell" data-level="4"></span>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px;">
+        <div class="panel__head"><h2 class="panel__title">Recently Completed</h2></div>
+        <div id="profileActivityList"></div>
+      </div>
+    </section>
+
+    <!-- ---------------- SETTINGS ---------------- -->
+    <section class="view" data-view="settings">
+      <div class="page-head"><div><h1>Settings</h1><p class="page-head__sub">Manage your profile, appearance, and data.</p></div></div>
+
+      <div class="settings-grid">
+        <div class="settings-section">
+          <h2 class="settings-section__title">Profile</h2>
+          <p class="settings-section__desc">Update how your name and bio appear across the app.</p>
+          <div class="field">
+            <label for="profileNameInput">Display name</label>
+            <input type="text" id="profileNameInput" />
+          </div>
+          <div class="field">
+            <label for="profileBioInput">Bio</label>
+            <textarea id="profileBioInput"></textarea>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section__title">Appearance</h2>
+          <p class="settings-section__desc">Choose how CodeArena looks on this device.</p>
+          <div class="theme-options">
+            <button class="theme-option is-active" data-theme-option="dark"><span class="icon" data-icon="dashboard"></span>Dark</button>
+            <button class="theme-option" data-theme-option="light"><span class="icon" data-icon="xp"></span>Light</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section__title">Notifications</h2>
+          <p class="settings-section__desc">Toast notifications for XP, achievements, and saves.</p>
+          <div class="toggle-row">
+            <span>Enable in-app notifications</span>
+            <label class="switch">
+              <input type="checkbox" id="notificationsToggle" checked />
+              <span class="switch__track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2 class="settings-section__title">Data</h2>
+          <p class="settings-section__desc">Export a backup of your progress, or start over.</p>
+          <div class="data-actions">
+            <button class="btn btn--secondary" id="exportProgressBtn"><span class="icon" data-icon="download"></span>Export Progress</button>
+            <button class="btn btn--danger" id="resetProgressBtn"><span class="icon" data-icon="trash"></span>Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Primary mobile">
+      <button class="nav-item" data-nav-target="dashboard"><span class="icon" data-icon="dashboard"></span><span>Home</span></button>
+      <button class="nav-item" data-nav-target="challenges"><span class="icon" data-icon="challenges"></span><span>Challenges</span></button>
+      <button class="nav-item" data-nav-target="leaderboard"><span class="icon" data-icon="leaderboard"></span><span>Ranks</span></button>
+      <button class="nav-item" data-nav-target="achievements"><span class="icon" data-icon="achievements"></span><span>Awards</span></button>
+      <button class="nav-item" data-nav-target="profile"><span class="icon" data-icon="profile"></span><span>Profile</span></button>
+    </nav>
+  </main>
+</div>
+
+<!-- =========================== MODALS =========================== -->
+<div class="modal" id="resetModal">
+  <div class="modal__backdrop"></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <h3 id="resetModalTitle">Reset all progress?</h3>
+    <p>This clears your XP, level, completed challenges, achievements, and streak from this browser. This can't be undone.</p>
+    <div class="modal__actions">
+      <button class="btn btn--secondary" id="cancelResetBtn" data-close-modal>Cancel</button>
+      <button class="btn btn--danger" id="confirmResetBtn">Reset Progress</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/challenges.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
